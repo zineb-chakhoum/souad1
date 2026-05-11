@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello Souad</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #FFDEE9 0%, #B5FFFC 100%);
+            font-family: 'Arial', sans-serif;
+            overflow-x: hidden;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 100 100"><text y="80" font-size="80">⭐</text></svg>') 16 16, auto;
+            touch-action: manipulation;
+        }
+
+        h1 {
+            position: absolute;
+            top: 25%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            z-index: 10;
+            transition: transform 0.3s, color 0.3s;
+            cursor: pointer;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        h1:hover {
+            animation: wobble 0.5s ease-in-out;
+            color: #ff6b9d;
+        }
+
+        @keyframes wobble {
+            0%, 100% { transform: translate(-50%, -50%) rotate(0deg); }
+            25% { transform: translate(-50%, -50%) rotate(-5deg); }
+            75% { transform: translate(-50%, -50%) rotate(5deg); }
+        }
+
+        .cat {
+            position: absolute;
+            font-size: clamp(2rem, 5vw, 3rem);
+            cursor: pointer;
+            user-select: none;
+            animation: float 3s ease-in-out infinite;
+            transition: transform 0.3s;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .cat:hover, .cat:active {
+            transform: scale(1.3);
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+
+        .love-text {
+            position: absolute;
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            color: #ff6b6b;
+            font-weight: bold;
+            pointer-events: none;
+            animation: fadeUp 2s forwards;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+
+        @keyframes fadeUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px);
+            }
+        }
+
+        .moving-cat {
+            position: absolute;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            animation: moveAround 8s linear infinite;
+        }
+
+        @keyframes moveAround {
+            0% {
+                left: -50px;
+                top: 50%;
+            }
+            25% {
+                left: 50%;
+                top: 10%;
+            }
+            50% {
+                left: calc(100% + 50px);
+                top: 50%;
+            }
+            75% {
+                left: 50%;
+                top: 90%;
+            }
+            100% {
+                left: -50px;
+                top: 50%;
+            }
+        }
+
+        .floating-element {
+            position: absolute;
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            pointer-events: none;
+            animation: floatUp 8s ease-in-out infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes floatUp {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-100px) rotate(180deg);
+            }
+        }
+
+        .click-heart {
+            position: absolute;
+            font-size: clamp(0.8rem, 2.5vw, 1.2rem);
+            pointer-events: none;
+            animation: heartFade 1.5s forwards;
+            z-index: 999;
+        }
+
+        @keyframes heartFade {
+            0% {
+                opacity: 1;
+                transform: scale(0) translateY(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.5) translateY(-30px);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(1) translateY(-60px);
+            }
+        }
+
+        .love-meter {
+            position: fixed;
+            bottom: clamp(80px, 20vh, 100px);
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.95);
+            padding: clamp(15px, 4vw, 20px) clamp(20px, 5vw, 30px);
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            z-index: 100;
+            width: clamp(250px, 80vw, 320px);
+        }
+
+        .love-meter h3 {
+            margin: 0 0 clamp(10px, 3vw, 15px) 0;
+            color: #ff6b9d;
+            text-align: center;
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+        }
+
+        .love-meter input {
+            width: 100%;
+            height: 8px;
+            border-radius: 5px;
+            background: linear-gradient(90deg, #ff6b9d, #c44569);
+            outline: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+        }
+
+        .love-meter input::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: clamp(16px, 4vw, 20px);
+            height: clamp(16px, 4vw, 20px);
+            border-radius: 50%;
+            background: #ff6b9d;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        .love-meter-value {
+            text-align: center;
+            margin-top: 10px;
+            font-weight: bold;
+            color: #c44569;
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+        }
+
+        .compliment-box {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: clamp(15px, 4vw, 20px);
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            max-width: clamp(200px, 60vw, 280px);
+            z-index: 100;
+        }
+
+        .compliment-box h3 {
+            margin: 0 0 10px 0;
+            color: #ff6b9d;
+            font-size: clamp(0.85rem, 2.5vw, 1rem);
+        }
+
+        .compliment-text {
+            color: #555;
+            font-style: italic;
+            min-height: 40px;
+            margin-bottom: 15px;
+            font-size: clamp(0.8rem, 2.5vw, 0.95rem);
+        }
+
+        .compliment-btn {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+            color: white;
+            border: none;
+            padding: clamp(8px, 2vw, 10px) clamp(15px, 4vw, 20px);
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+            transition: transform 0.2s;
+            width: 100%;
+        }
+
+        .compliment-btn:hover, .compliment-btn:active {
+            transform: scale(1.05);
+        }
+
+        .music-player {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: clamp(10px, 3vw, 15px);
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+
+        .music-player h4 {
+            margin: 0 0 10px 0;
+            color: #ff6b9d;
+            font-size: clamp(0.75rem, 2vw, 0.9rem);
+            text-align: center;
+        }
+
+        .music-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .music-btn {
+            background: #ff6b9d;
+            color: white;
+            border: none;
+            width: clamp(30px, 8vw, 35px);
+            height: clamp(30px, 8vw, 35px);
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: clamp(0.8rem, 2.5vw, 1rem);
+            transition: transform 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .music-btn:hover, .music-btn:active {
+            transform: scale(1.1);
+        }
+
+        .confetti {
+            position: absolute;
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            pointer-events: none;
+            animation: confettiFall 3s forwards;
+            z-index: 998;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(720deg);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .love-meter {
+                bottom: 70px;
+            }
+
+            .compliment-box {
+                bottom: 5px;
+                right: 5px;
+                max-width: calc(100vw - 10px);
+            }
+
+            .music-player {
+                top: 5px;
+                right: 5px;
+            }
+
+            h1 {
+                top: 20%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .love-meter {
+                bottom: 60px;
+                padding: 15px;
+            }
+
+            h1 {
+                top: 15%;
+            }
+
+            .cat, .moving-cat {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Hello Souad!</h1>
+
+    <div class="love-meter">
+        <h3>How much does Souad rock? 💖</h3>
+        <input type="range" min="0" max="100" value="0" id="loveSlider">
+        <div class="love-meter-value" id="loveValue">0%</div>
+    </div>
+
+    <div class="compliment-box">
+        <h3>✨ Click for a Smile ✨</h3>
+        <div class="compliment-text" id="complimentText">You're amazing!</div>
+        <button class="compliment-btn" onclick="newCompliment()">Give me a compliment!</button>
+    </div>
+
+    <div class="music-player">
+        <h4>🎵 Lo-Fi Vibes 🎵</h4>
+        <div class="music-controls">
+            <button class="music-btn" onclick="toggleMusic()" id="musicBtn">▶️</button>
+        </div>
+    </div>
+
+    <audio id="lofiAudio" loop>
+        <source src="https://cdn.pixabay.com/audio/2022/05/27/audio_1808fbf07a.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const catEmojis = ['🐱', '😺', '😸', '😻', '🐈', '🙀', '😿', '😾'];
+        const floatingEmojis = ['✨', '☁️', '🌼', '⭐', '💫', '🦋', '🌸', '🌺'];
+        const confettiEmojis = ['🎉', '🎊', '💖', '💕', '💗', '💝', '🌟', '✨'];
+        const compliments = [
+            "You're doing great, Souad!",
+            "You're the smartest person I know!",
+            "Your smile lights up the world!",
+            "You're absolutely incredible!",
+            "You make everything better!",
+            "You're a total superstar!",
+            "You inspire everyone around you!",
+            "You're beautiful inside and out!",
+            "You're unstoppable, Souad!",
+            "You're a wonderful human being!",
+            "Your energy is contagious!",
+            "You're going to achieve amazing things!",
+            "You're stronger than you know!",
+            "You bring so much joy to the world!",
+            "You're uniquely wonderful!"
+        ];
+        const numCats = window.innerWidth < 768 ? 6 : 10;
+        const numMovingCats = window.innerWidth < 768 ? 3 : 5;
+        const numFloating = window.innerWidth < 768 ? 12 : 20;
+        let musicPlaying = false;
+        const audioElement = document.getElementById('lofiAudio');
+
+        // Create interactive cats
+        for (let i = 0; i < numCats; i++) {
+            createInteractiveCat();
+        }
+
+        // Create moving cats
+        for (let i = 0; i < numMovingCats; i++) {
+            createMovingCat(i);
+        }
+
+        // Create floating elements
+        for (let i = 0; i < numFloating; i++) {
+            createFloatingElement();
+        }
+
+        function createInteractiveCat() {
+            const cat = document.createElement('div');
+            cat.className = 'cat';
+            cat.textContent = catEmojis[Math.floor(Math.random() * catEmojis.length)];
+
+            cat.style.left = Math.random() * (window.innerWidth - 50) + 'px';
+            cat.style.top = Math.random() * (window.innerHeight - 50) + 'px';
+            cat.style.animationDelay = Math.random() * 3 + 's';
+
+            cat.addEventListener('click', (e) => {
+                e.stopPropagation();
+                showLoveText(e.clientX, e.clientY);
+            });
+
+            cat.addEventListener('touchstart', (e) => {
+                e.stopPropagation();
+                const touch = e.touches[0];
+                showLoveText(touch.clientX, touch.clientY);
+            });
+
+            document.body.appendChild(cat);
+        }
+
+        function createMovingCat(index) {
+            const cat = document.createElement('div');
+            cat.className = 'moving-cat';
+            cat.textContent = catEmojis[Math.floor(Math.random() * catEmojis.length)];
+
+            cat.style.animationDelay = (index * 2) + 's';
+            cat.style.top = Math.random() * (window.innerHeight - 100) + 50 + 'px';
+
+            document.body.appendChild(cat);
+        }
+
+        function createFloatingElement() {
+            const element = document.createElement('div');
+            element.className = 'floating-element';
+            element.textContent = floatingEmojis[Math.floor(Math.random() * floatingEmojis.length)];
+
+            element.style.left = Math.random() * window.innerWidth + 'px';
+            element.style.top = Math.random() * window.innerHeight + 'px';
+            element.style.animationDelay = Math.random() * 8 + 's';
+            element.style.animationDuration = (5 + Math.random() * 5) + 's';
+
+            document.body.appendChild(element);
+        }
+
+        function showLoveText(x, y) {
+            const loveText = document.createElement('div');
+            loveText.className = 'love-text';
+            loveText.textContent = 'I love you! ❤️';
+            loveText.style.left = x + 'px';
+            loveText.style.top = y + 'px';
+
+            document.body.appendChild(loveText);
+
+            setTimeout(() => {
+                loveText.remove();
+            }, 2000);
+        }
+
+        document.addEventListener('click', (e) => {
+            createHeart(e.clientX, e.clientY);
+        });
+
+        document.addEventListener('touchstart', (e) => {
+            for (let i = 0; i < e.touches.length; i++) {
+                createHeart(e.touches[i].clientX, e.touches[i].clientY);
+            }
+        });
+
+        function createHeart(x, y) {
+            const heart = document.createElement('div');
+            heart.className = 'click-heart';
+            heart.textContent = '💖';
+            heart.style.left = x + 'px';
+            heart.style.top = y + 'px';
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 1500);
+        }
+
+        const loveSlider = document.getElementById('loveSlider');
+        const loveValue = document.getElementById('loveValue');
+
+        loveSlider.addEventListener('input', (e) => {
+            loveValue.textContent = e.target.value + '%';
+
+            if (e.target.value == 100) {
+                triggerConfetti();
+            }
+        });
+
+        function triggerConfetti() {
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.textContent = confettiEmojis[Math.floor(Math.random() * confettiEmojis.length)];
+
+                    confetti.style.left = Math.random() * window.innerWidth + 'px';
+                    confetti.style.top = '-50px';
+                    confetti.style.animationDuration = (2 + Math.random() * 2) + 's';
+
+                    document.body.appendChild(confetti);
+
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 3000);
+                }, i * 50);
+            }
+        }
+
+        function newCompliment() {
+            const complimentText = document.getElementById('complimentText');
+            complimentText.style.opacity = 0;
+            setTimeout(() => {
+                complimentText.textContent = compliments[Math.floor(Math.random() * compliments.length)];
+                complimentText.style.opacity = 1;
+            }, 300);
+        }
+
+        function toggleMusic() {
+            const btn = document.getElementById('musicBtn');
+
+            if (!musicPlaying) {
+                audioElement.volume = 0.3;
+                audioElement.play().then(() => {
+                    btn.textContent = '⏸️';
+                    musicPlaying = true;
+                }).catch(err => {
+                    console.log('Audio play failed:', err);
+                    alert('Please interact with the page first to enable audio');
+                });
+            } else {
+                audioElement.pause();
+                btn.textContent = '▶️';
+                musicPlaying = false;
+            }
+        }
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            // Adjust element positions on resize
+            document.querySelectorAll('.cat, .floating-element').forEach(el => {
+                const currentLeft = parseFloat(el.style.left);
+                const currentTop = parseFloat(el.style.top);
+
+                if (currentLeft > window.innerWidth) {
+                    el.style.left = (window.innerWidth - 50) + 'px';
+                }
+                if (currentTop > window.innerHeight) {
+                    el.style.top = (window.innerHeight - 50) + 'px';
+                }
+            });
+        });
+
+        // Preload audio
+        audioElement.load();
+    </script>
+</body>
+</html>
